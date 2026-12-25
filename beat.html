@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipside — A friend challenges you!</title>
+<meta name="description" content="Race a friend's solve in Flipside, the animal sorting puzzle you can flip.">
+<meta property="og:title" content="Can you beat me in Flipside?">
+<meta property="og:description" content="Race my ghost on the same puzzle. Fewest moves wins!">
+<meta property="og:image" content="https://eswin12345z-web.github.io/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  .beat { text-align: center; padding: 32px 0 }
+  .beat img { width: 112px; border-radius: 26px }
+  .go { display: block; max-width: 320px; margin: 14px auto; padding: 16px 20px; border-radius: 18px; background: #ff6f9c; color: #fff; font-weight: 800; font-size: 20px; text-decoration: none; box-shadow: 0 5px 0 rgba(90, 40, 50, .25) }
+  .go.quiet { background: #fff; color: #3c1923 }
+</style>
+</head>
+<body>
+<div class="wrap beat">
+  <img src="icon.png" alt="Flipside">
+  <h1 id="title">A friend challenges you!</h1>
+  <p id="how">Race their ghost on the same puzzle. Fewest moves wins!</p>
+  <a class="go" id="open" href="flipside://daily">Race in Flipside</a>
+  <a class="go quiet" id="store" href="https://apps.apple.com/app/id6843167968">Get Flipside (free)</a>
+  <p id="then">New here? Get the game first, then come back and tap the link again.</p>
+</div>
+<script>
+  // The code after the # stays in this browser: it's never sent to a server.
+  const code = location.hash.slice(1), ok = /^[A-Za-z0-9_-]{10,400}$/.test(code), open = document.getElementById('open');
+  if (ok) open.href = 'flipside://beat/' + code; else open.remove();
+  // "Ag…" is a puzzle a friend made; anything else is a race against their ghost.
+  const made = code.startsWith('Ag'), lang = (navigator.language || '').slice(0, 2);
+  const words = {
+    en: made ? ['A friend made you a puzzle!', 'They built it themselves in Flipside. Can you solve it?', 'Play it in Flipside'] : null,
+    es: [...(made ? ['¡Un amigo te hizo un puzle!', 'Lo creó en Flipside. ¿Puedes resolverlo?', 'Jugar en Flipside'] : ['¡Un amigo te reta!', 'Compite contra su fantasma en el mismo puzle. ¡Gana quien use menos movimientos!', 'Competir en Flipside']), 'Obtener Flipside (gratis)', '¿No tienes el juego? Descárgalo primero y vuelve a tocar el enlace.'],
+    ja: [...(made ? ['友だちがパズルを作ったよ！', 'Flipsideで作ったオリジナルパズル。解けるかな？', 'Flipsideであそぶ'] : ['友だちからの挑戦！', '同じパズルで友だちのゴーストと競争。手数が少ないほうの勝ち！', 'Flipsideで競争する']), 'Flipsideを入手（無料）', 'はじめての方は、先にゲームを入手してから、もう一度リンクをタップしてください。'],
+  };
+  (words[lang] || words.en || []).forEach((w, i) => { const e = document.getElementById(['title', 'how', 'open', 'store', 'then'][i]); if (e) e.textContent = w; });
+</script>
+</body>
+</html>
